@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agriculture IMEX</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:
+    linear-gradient(rgba(8,40,36,0.96),rgba(8,40,36,0.96)),
+    url("https://images.unsplash.com/photo-1506806732259-39c2d0268443");
+  background-size:cover;
+  background-position:center;
+  color:#e9fffb;
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding:25px 10px;
+}
+.header h1{
+  margin:0;
+  font-size:28px;
+}
+.header p{
+  margin-top:6px;
+  font-size:14px;
+  opacity:0.85;
+}
+
+/* BOX */
+.box{
+  background:#f4fffc;
+  color:#000;
+  max-width:900px;
+  margin:15px auto 40px;
+  padding:20px;
+  border-radius:10px;
+  display:none;
+}
+
+.box h2{
+  text-align:center;
+  color:#0a5f52;
+}
+
+/* INPUTS */
+input, select, textarea, button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  font-size:15px;
+  border-radius:6px;
+}
+
+input, select, textarea{
+  border:1.5px solid #0a5f52;
+  background:#e6f7f3;
+}
+
+button{
+  background:#0a5f52;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+button:hover{ background:#063d35; }
+
+/* ITEMS */
+.items{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+.card{
+  background:#ffffff;
+  border-radius:8px;
+  overflow:hidden;
+  text-align:center;
+}
+.card img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+}
+.card h3{
+  margin:10px 0;
+  color:#0a5f52;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .header h1{ font-size:20px; }
+  .header p{ font-size:12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>www.agricultureimex.com</h1>
+  <p>World Agriculture Import & Export Platform</p>
+</div>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox" style="display:block;">
+<h2>Login</h2>
+<input id="loginName" placeholder="Enter Name">
+<button onclick="login()">Login</button>
+</div>
+
+<!-- LANGUAGE -->
+<div class="box" id="langBox">
+<h2>Select Language</h2>
+<button onclick="setLang('en')">English</button>
+<button onclick="setLang('ur')">اردو</button>
+</div>
+
+<!-- ITEMS -->
+<div class="box" id="itemsBox">
+<h2 id="itemsTitle">Available Crops</h2>
+
+<div class="items">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2">
+    <h3>Mango</h3>
+    <button onclick="addToCart('Mango')">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea">
+    <h3>Rice</h3>
+    <button onclick="addToCart('Rice')">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1582515073490-39981397c445">
+    <h3>Potato</h3>
+    <button onclick="addToCart('Potato')">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1587049352846-4a222e7841b0">
+    <h3>Cotton</h3>
+    <button onclick="addToCart('Cotton')">Add to Cart</button>
+  </div>
+</div>
+</div>
+
+<!-- ORDER FORM -->
+<div class="box" id="orderBox">
+<h2 id="orderTitle">Order Form</h2>
+
+<form onsubmit="submitOrder();return false;">
+<input required placeholder="Full Name">
+<input required placeholder="Company Name">
+<input required placeholder="Phone Number">
+<input placeholder="Email">
+
+<select required>
+  <option value="">Country</option>
+  <option>Pakistan</option>
+  <option>USA</option>
+  <option>UK</option>
+</select>
+
+<select required>
+  <option value="">Region</option>
+  <option>Punjab</option>
+  <option>Sindh</option>
+  <option>KPK</option>
+</select>
+
+<select required>
+  <option value="">City</option>
+  <option>Lahore</option>
+  <option>Karachi</option>
+  <option>Islamabad</option>
+</select>
+
+<input id="selectedItem" readonly>
+<input type="number" placeholder="Quantity (Tons)" required>
+
+<textarea placeholder="Comment"></textarea>
+<button type="submit">Submit Order</button>
+</form>
+</div>
+
+<script>
+let lang="en";
+
+function login(){
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("langBox").style.display="block";
+}
+
+function setLang(l){
+  lang=l;
+  document.getElementById("langBox").style.display="none";
+  document.getElementById("itemsBox").style.display="block";
+
+  if(l==="ur"){
+    document.getElementById("itemsTitle").innerText="دستیاب اجناس";
+    document.getElementById("orderTitle").innerText="آرڈر فارم";
+  }
+}
+
+function addToCart(item){
+  document.getElementById("itemsBox").style.display="none";
+  document.getElementById("orderBox").style.display="block";
+  document.getElementById("selectedItem").value=item;
+}
+
+function submitOrder(){
+  alert("Order submitted successfully. We will contact you soon.");
+}
+</script>
+
+</body>
+</html>
